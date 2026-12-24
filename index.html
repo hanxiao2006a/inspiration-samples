@@ -1,0 +1,1091 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>特效样品总汇 · 灵感库+按钮+背景+组件+动效</title>
+<style>
+:root{--bg:#0d1117;--panel:#151b24;--panel2:#1a222e;--text:#f2f4f7;--muted:#aeb9c6;
+--line:rgba(255,255,255,.12);--accent:#e59654;--accent2:#2dd4bf;--r:18px}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei","Noto Sans SC",sans-serif;
+background:radial-gradient(900px 500px at 15% -5%,rgba(31,110,106,.35),transparent 60%),
+radial-gradient(800px 480px at 90% 0%,rgba(229,150,84,.2),transparent 60%),var(--bg);
+color:var(--text);font-size:16px;line-height:1.55;padding:24px 14px 110px;font-variant-numeric:tabular-nums}
+.wrap{max-width:1120px;margin:0 auto}
+h1{font-size:clamp(30px,6vw,46px);letter-spacing:-.03em;line-height:1.12}
+.lead{color:var(--muted);margin:10px 0 18px;max-width:65ch}
+nav{position:sticky;top:8px;z-index:40;display:flex;gap:8px;overflow-x:auto;padding:8px;
+background:rgba(18,24,34,.85);border:1px solid var(--line);border-radius:999px;
+backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);margin-bottom:8px}
+nav a{flex:none;min-height:44px;display:flex;align-items:center;padding:8px 18px;border-radius:999px;
+color:var(--text);text-decoration:none;border:1px solid var(--line);font-size:14px}
+nav a:active{background:rgba(255,255,255,.14)}
+section.zone{margin-top:38px;scroll-margin-top:84px}
+.zone>h2{font-size:26px;letter-spacing:-.02em;margin-bottom:6px}
+.zone>.sub{color:var(--muted);font-size:14px;margin-bottom:16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:16px}
+@media(max-width:400px){.grid{grid-template-columns:1fr}}
+.card{background:linear-gradient(165deg,var(--panel2),var(--panel));border:1px solid var(--line);
+border-radius:var(--r);padding:16px;display:flex;flex-direction:column;gap:10px}
+.card h3{font-size:19px}.card h3 .no{color:var(--accent);margin-right:7px}
+.src{color:var(--muted);font-size:14px}.desc{color:var(--muted);font-size:14px}
+.stage{position:relative;border-radius:14px;overflow:hidden;min-height:180px;background:#0a0e14;
+border:1px solid var(--line);display:flex;align-items:center;justify-content:center;padding:16px;flex-wrap:wrap;gap:12px}
+.btn{min-height:48px;padding:12px 22px;border-radius:999px;border:1px solid rgba(255,255,255,.35);
+background:linear-gradient(160deg,rgba(255,255,255,.22),rgba(255,255,255,.06));color:var(--text);
+font-size:16px;cursor:pointer;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.btn:active{transform:scale(.97)}
+button:focus-visible,a:focus-visible,input:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.count{font-size:14px;color:var(--muted)}
+footer{margin-top:36px;color:var(--muted);background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:20px}
+footer strong{color:var(--text)}
+#toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,90px);z-index:60;max-width:92vw;text-align:center;
+background:rgba(20,26,36,.94);border:1px solid var(--line);padding:13px 22px;border-radius:999px;
+transition:transform .3s ease;pointer-events:none}
+#toast.show{transform:translate(-50%,0)}
+/* A1 liquid */
+.liquid-stage{background:linear-gradient(135deg,#2b6cb0,#805ad5 55%,#dd6b20)}
+.liquid{position:relative;padding:18px 32px;border-radius:26px;cursor:pointer;min-height:56px;overflow:hidden;
+border:1px solid rgba(255,255,255,.65);color:#fff;font-size:16px;
+background:linear-gradient(160deg,rgba(255,255,255,.38),rgba(255,255,255,.08) 45%,rgba(255,255,255,.22));
+backdrop-filter:blur(6px) saturate(1.7);-webkit-backdrop-filter:blur(6px) saturate(1.7);
+box-shadow:inset 0 1px 0 rgba(255,255,255,.9),inset 0 -12px 24px rgba(255,255,255,.18),0 18px 36px rgba(0,0,0,.35);
+transition:transform .45s cubic-bezier(.2,1.6,.3,1)}
+.liquid::after{content:"";position:absolute;inset:-40% -10% auto;height:70%;border-radius:50%;
+background:radial-gradient(closest-side,rgba(255,255,255,.75),transparent);filter:blur(6px);
+transform:translateX(-35%);transition:transform .5s ease;pointer-events:none}
+.liquid:hover::after,.liquid:active::after{transform:translateX(35%)}
+.liquid:active{transform:scale(.94)}
+/* A2/D glass wall */
+.wall{background:radial-gradient(420px 240px at 80% 0%,rgba(99,102,241,.45),transparent 60%),#05070c;
+flex-direction:column;align-items:stretch}
+.glass{background:linear-gradient(160deg,rgba(255,255,255,.16),rgba(255,255,255,.04));
+border:1px solid rgba(255,255,255,.28);border-radius:16px;padding:14px;
+backdrop-filter:blur(14px) saturate(1.5);-webkit-backdrop-filter:blur(14px) saturate(1.5);
+box-shadow:inset 0 1px 0 rgba(255,255,255,.45)}
+.row{display:flex;gap:10px;align-items:center;justify-content:space-between}
+.switch{position:relative;width:64px;height:44px;border-radius:999px;border:1px solid rgba(255,255,255,.4);
+background:rgba(255,255,255,.12);cursor:pointer;flex:none}
+.switch i{position:absolute;top:5px;left:4px;width:32px;height:32px;border-radius:50%;display:block;
+background:linear-gradient(160deg,#fff,#cbd5e1);transition:left .3s cubic-bezier(.2,1.4,.3,1)}
+.switch[aria-checked="true"]{background:linear-gradient(90deg,#38bdf8,#818cf8)}
+.switch[aria-checked="true"] i{left:26px}
+.seg{display:flex;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.22);border-radius:999px;padding:4px}
+.seg button{flex:1;min-height:44px;border:0;border-radius:999px;background:transparent;color:var(--muted);cursor:pointer;font-size:14px}
+.seg button.on{background:linear-gradient(160deg,rgba(255,255,255,.4),rgba(255,255,255,.14));color:#fff}
+input[type=range]{width:100%;min-height:44px;accent-color:#38bdf8;cursor:pointer}
+/* A3 gradient */
+#gradStage{padding:0;min-height:230px}#gradBox{position:absolute;inset:0}
+.grad-ui{position:relative;z-index:2;text-align:center;padding:14px}
+.grad-ui .name{font-size:20px;text-shadow:0 2px 14px rgba(0,0,0,.55)}
+.dots{display:flex;gap:6px;justify-content:center;margin-top:10px;flex-wrap:wrap}
+.dots button{width:44px;height:44px;border-radius:50%;border:2px solid rgba(255,255,255,.55);cursor:pointer;padding:0}
+.dots button.on{border-color:#fff;box-shadow:0 0 0 3px rgba(255,255,255,.35)}
+/* A4 grain */
+.grain{cursor:pointer;flex-direction:column;transition:filter .6s ease;background:
+radial-gradient(300px 200px at 20% 20%,rgba(244,114,182,.85),transparent 65%),
+radial-gradient(320px 220px at 85% 30%,rgba(56,189,248,.8),transparent 65%),
+radial-gradient(360px 260px at 50% 100%,rgba(250,204,21,.65),transparent 65%),#111827}
+.grain::after{content:"";position:absolute;inset:0;opacity:.5;mix-blend-mode:overlay;pointer-events:none;
+background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='.55'/%3E%3C/svg%3E")}
+.big{font-size:28px;font-weight:800;letter-spacing:-.03em;line-height:1.12;position:relative;z-index:1}
+/* A5 hero A6 cta A10 landing A11 cover */
+.hero{background:linear-gradient(150deg,#123332,#0a1114 60%);flex-direction:column;text-align:center}
+.hero .big{font-size:38px}.hero em{font-style:normal;color:var(--accent)}
+.hero p{color:var(--muted);font-size:14px;max-width:42ch}
+.cta{background:linear-gradient(140deg,#f4e6d2,#e8c39a);color:#241a12;flex-direction:column;text-align:center}
+.cta .btn{background:#1f6e6a;border-color:#1f6e6a;color:#fff;box-shadow:0 12px 26px rgba(31,110,106,.4)}
+.cta small{color:#5c4a38;font-size:14px}
+.landing{background:#f8f2ec;color:#171c24;flex-direction:column;align-items:flex-start}
+.landing .tag{font-size:14px;color:#5e758e;font-weight:700}
+.landing p{color:#475569;font-size:14px}.landing .btn{background:#171c24;color:#fff;border-color:#171c24}
+.stats{display:flex;gap:18px;font-size:14px;color:#475569}.stats b{color:#171c24;font-size:16px}
+.cover{align-items:flex-start;flex-direction:column;background:
+radial-gradient(340px 220px at 80% 10%,rgba(229,150,84,.55),transparent 60%),linear-gradient(150deg,#1f6e6a,#0a1114 65%)}
+.play{width:64px;height:64px;border-radius:50%;border:1px solid rgba(255,255,255,.6);cursor:pointer;
+background:linear-gradient(160deg,rgba(255,255,255,.35),rgba(255,255,255,.08));color:#fff;font-size:24px}
+.bar{width:100%;height:6px;border-radius:99px;background:rgba(255,255,255,.22);overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--accent);transition:width .3s linear}
+/* A7 scroll */
+.scrollbox{max-height:230px;overflow-y:auto;width:100%;display:flex;flex-direction:column;gap:14px;padding:16px}
+.reveal{padding:16px;border-radius:14px;border:1px solid var(--line);opacity:0;transform:translateY(26px);
+background:linear-gradient(140deg,rgba(56,189,248,.28),rgba(129,140,248,.18));transition:opacity .6s ease,transform .6s ease}
+.reveal.in{opacity:1;transform:none}
+/* A8 paper */
+.paper{background:linear-gradient(160deg,#f7ead2,#ecd9b8);perspective:700px}
+.flip{width:170px;height:150px;position:relative;cursor:pointer;border:0;background:none;padding:0}
+.flip .face{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;
+padding:16px;font-weight:700;border-radius:6px 18px 6px 18px;backface-visibility:hidden;
+transition:transform .7s cubic-bezier(.3,1.3,.3,1);box-shadow:0 16px 30px rgba(90,60,20,.35)}
+.flip .front{background:linear-gradient(150deg,#fff7e6,#f3d9ae);color:#6b4423;transform:rotate(-2deg)}
+.flip .back{background:linear-gradient(150deg,#b23532,#7c2320);color:#ffe9d6;transform:rotateY(180deg) rotate(2deg)}
+.flip.flipped .front{transform:rotateY(180deg)}.flip.flipped .back{transform:rotateY(360deg) rotate(2deg)}
+/* A9 icons */
+.icons{background:linear-gradient(160deg,#1e293b,#0f172a)}
+.ico{width:72px;height:72px;border-radius:22px;border:1px solid rgba(255,255,255,.35);cursor:pointer;
+display:flex;align-items:center;justify-content:center;font-size:32px;color:#fff;
+box-shadow:inset 0 2px 0 rgba(255,255,255,.65),inset 0 -14px 22px rgba(0,0,0,.28),0 16px 28px rgba(0,0,0,.45);
+transition:transform .25s cubic-bezier(.2,1.6,.3,1)}
+.ico:active{transform:translateY(4px) scale(.94)}
+.ico.a{background:linear-gradient(150deg,#fda4af,#e11d48)}.ico.b{background:linear-gradient(150deg,#7dd3fc,#2563eb)}
+.ico.c{background:linear-gradient(150deg,#fde68a,#d97706)}.ico.d{background:linear-gradient(150deg,#6ee7b7,#059669)}
+/* A12 motion cards */
+.motion{align-items:stretch}
+.mcard{flex:1;border-radius:16px;padding:16px;cursor:pointer;border:1px solid var(--line);min-height:170px;overflow:hidden;
+background:linear-gradient(165deg,rgba(255,255,255,.12),rgba(255,255,255,.03));
+transition:flex .55s cubic-bezier(.25,1.2,.3,1),background .4s ease}
+.mcard .t{font-weight:700;white-space:nowrap}
+.mcard .d{color:var(--muted);font-size:14px;margin-top:8px;opacity:0;transition:opacity .4s ease .12s}
+.mcard.open{flex:2.4;background:linear-gradient(165deg,rgba(229,150,84,.4),rgba(31,110,106,.35))}
+.mcard.open .d{opacity:1}
+/* B buttons 1-16 */
+.bbtn{min-height:52px;padding:13px 26px;border-radius:999px;font-size:16px;cursor:pointer;position:relative;
+border:1px solid rgba(255,255,255,.3);background:#1a222e;color:var(--text);overflow:hidden}
+.b1{border:2px solid #22d3ee;color:#a5f3fc;background:rgba(34,211,238,.08);
+box-shadow:0 0 18px rgba(34,211,238,.55),inset 0 0 14px rgba(34,211,238,.3)}
+.b2{border:0;background:#141b26}
+.b2::before{content:"";position:absolute;inset:-2px;border-radius:999px;padding:2px;
+background:conic-gradient(from var(--a,0deg),transparent 0 70%,#e59654 85%,transparent 100%);
+-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+-webkit-mask-composite:xor;mask-composite:exclude;animation:spinA 2.6s linear infinite}
+@property --a{syntax:'<angle>';initial-value:0deg;inherits:false}
+@keyframes spinA{to{--a:360deg}}
+.b3{background:linear-gradient(160deg,rgba(255,255,255,.34),rgba(255,255,255,.1));
+backdrop-filter:blur(14px) saturate(1.5);-webkit-backdrop-filter:blur(14px) saturate(1.5);
+border:1px solid rgba(255,255,255,.55);box-shadow:inset 0 1px 0 rgba(255,255,255,.8),0 14px 30px rgba(0,0,0,.35)}
+.b4{transition:transform .25s cubic-bezier(.2,1.6,.3,1)}
+.b5 .rip{position:absolute;border-radius:50%;background:rgba(255,255,255,.45);transform:scale(0);
+animation:rip .6s ease-out forwards;pointer-events:none}
+@keyframes rip{to{transform:scale(4);opacity:0}}
+.b6{transform-style:preserve-3d;transition:transform .3s ease;
+background:linear-gradient(150deg,#334155,#0f172a)}
+.b7 span{display:inline-block;opacity:0;transform:translateY(14px)}
+.b7.play span{animation:rise .5s ease forwards}
+@keyframes rise{to{opacity:1;transform:none}}
+.b8{background:linear-gradient(90deg,#e59654,#b23532,#1f6e6a,#e59654);background-size:300% 100%;
+animation:flow 4s linear infinite;border:0;color:#fff;font-weight:700}
+@keyframes flow{to{background-position:300% 0}}
+.b9{background:linear-gradient(150deg,#f59e0b,#dc2626);border:0;color:#fff;font-weight:700}
+.particle{position:absolute;width:8px;height:8px;border-radius:50%;pointer-events:none;z-index:5}
+.b10{background:linear-gradient(150deg,#34d399,#059669);border:0;color:#fff;font-weight:700}
+.b10:active{animation:jelly .55s ease}
+@keyframes jelly{0%{transform:scale(1)}30%{transform:scale(1.14,.82)}55%{transform:scale(.92,1.1)}75%{transform:scale(1.05,.96)}100%{transform:scale(1)}}
+.b11{background:linear-gradient(150deg,#475569,#1e293b)}
+.b11::after{content:"";position:absolute;top:0;bottom:0;width:45%;left:-60%;transform:skewX(-20deg);
+background:linear-gradient(90deg,transparent,rgba(255,255,255,.5),transparent);animation:shine 2.8s ease infinite}
+@keyframes shine{0%,55%{left:-60%}100%{left:130%}}
+.b12{background:transparent;border:2px solid var(--accent);color:var(--accent);z-index:0}
+.b12::before{content:"";position:absolute;inset:0;background:var(--accent);z-index:-1;
+transform:scaleX(0);transform-origin:left;transition:transform .4s ease}
+.b12:hover,.b12:active{color:#1a1208}.b12:hover::before,.b12:active::before{transform:scaleX(1)}
+.b13{background:#f8fafc;color:#0f172a;border:0;font-weight:700;box-shadow:0 6px 16px rgba(0,0,0,.4);
+transition:transform .25s ease,box-shadow .25s ease}
+.b13:hover,.b13:active{transform:translateY(-5px);box-shadow:0 20px 34px rgba(0,0,0,.5)}
+.b14{border:0;color:#fff;font-weight:700;background:linear-gradient(120deg,#9cb8c6,#335b5e,#e59654,#9cb8c6);
+background-size:300% 100%;animation:flow 6s ease-in-out infinite alternate}
+.b15{background:#111827}
+.b15::before{content:"";position:absolute;inset:0;opacity:0;transition:opacity .3s;
+background:radial-gradient(120px circle at var(--mx,50%) var(--my,50%),rgba(229,150,84,.55),transparent 70%)}
+.b15:hover::before,.b15:active::before{opacity:1}
+.b16{background:#000;border-color:rgba(255,255,255,.5)}
+#island{position:fixed;top:14px;left:50%;transform:translateX(-50%) scale(.6);z-index:70;opacity:0;
+background:#000;border:1px solid rgba(255,255,255,.35);color:#fff;border-radius:999px;
+padding:14px 28px;transition:all .45s cubic-bezier(.2,1.5,.3,1);pointer-events:none;max-width:92vw;text-align:center}
+#island.show{transform:translateX(-50%) scale(1);opacity:1}
+/* C backgrounds */
+.aurora{background:#050914;flex-direction:column}
+.aurora::before,.aurora::after{content:"";position:absolute;inset:-30%;filter:blur(38px);opacity:.75;
+background:radial-gradient(40% 32% at 30% 35%,rgba(45,212,191,.8),transparent 70%),
+radial-gradient(36% 30% at 72% 30%,rgba(129,140,248,.75),transparent 70%),
+radial-gradient(42% 34% at 55% 78%,rgba(244,114,182,.55),transparent 70%);
+animation:aur 9s ease-in-out infinite alternate}
+.aurora::after{animation-delay:-4s;opacity:.5}
+@keyframes aur{from{transform:translate(-4%,-2%) rotate(-3deg)}to{transform:translate(4%,3%) rotate(3deg)}}
+.aurora>*{position:relative;z-index:1}
+.gridbg{background:
+linear-gradient(rgba(148,197,255,.16) 1px,transparent 1px),
+linear-gradient(90deg,rgba(148,197,255,.16) 1px,transparent 1px),
+radial-gradient(420px 240px at 50% 0%,rgba(56,189,248,.35),transparent 65%),#070d18;
+background-size:34px 34px,34px 34px,100% 100%,100% 100%;flex-direction:column;cursor:pointer}
+.dotbg{background-image:radial-gradient(rgba(255,255,255,.4) 1.6px,transparent 1.7px);
+background-size:22px 22px;background-color:#101623;flex-direction:column;cursor:pointer}
+.beams{background:#070b12;flex-direction:column;overflow:hidden}
+.beams i{position:absolute;top:-20%;height:150%;width:70px;transform:rotate(18deg);filter:blur(16px);
+background:linear-gradient(180deg,transparent,rgba(229,150,84,.5),transparent);animation:beam 5s ease-in-out infinite alternate}
+@keyframes beam{from{opacity:.25;translate:-26px 0}to{opacity:.9;translate:26px 0}}
+.beams>*{position:relative;z-index:1}
+#particles{position:absolute;inset:0;width:100%;height:100%}
+.pstage{background:radial-gradient(400px 240px at 50% 110%,rgba(31,110,106,.5),transparent 65%),#060a12;flex-direction:column}
+/* D components */
+.navpill{background:linear-gradient(160deg,rgba(255,255,255,.2),rgba(255,255,255,.05));
+border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:8px;display:flex;gap:6px;
+backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+.navpill button{min-height:44px;padding:8px 18px;border-radius:999px;border:0;background:transparent;color:var(--muted);cursor:pointer;font-size:14px}
+.navpill button.on{background:rgba(255,255,255,.85);color:#0f172a;font-weight:700}
+.dock{display:flex;gap:12px;align-items:flex-end;padding:14px 18px;border-radius:26px;
+background:linear-gradient(160deg,rgba(255,255,255,.18),rgba(255,255,255,.04));
+border:1px solid rgba(255,255,255,.3);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+.dock button{width:56px;height:56px;border-radius:16px;border:1px solid rgba(255,255,255,.35);cursor:pointer;
+font-size:24px;color:#fff;transition:transform .25s cubic-bezier(.2,1.6,.3,1);transform-origin:bottom}
+.dock button:hover,.dock button:active{transform:scale(1.32) translateY(-6px)}
+.bento{display:grid;grid-template-columns:1.5fr 1fr;gap:10px;width:100%}
+.bento div{border-radius:16px;padding:16px;border:1px solid var(--line);cursor:pointer;min-height:76px;
+background:linear-gradient(150deg,rgba(255,255,255,.13),rgba(255,255,255,.03))}
+.bento .wide{grid-column:span 2;background:linear-gradient(140deg,rgba(229,150,84,.45),rgba(31,110,106,.4))}
+.shimmer{width:100%;display:flex;flex-direction:column;gap:12px}
+.shimmer i{display:block;height:20px;border-radius:8px;
+background:linear-gradient(90deg,rgba(255,255,255,.08) 25%,rgba(255,255,255,.28) 50%,rgba(255,255,255,.08) 75%);
+background-size:200% 100%;animation:shim 1.5s linear infinite}
+@keyframes shim{to{background-position:-200% 0}}
+.ticker{font-size:44px;font-weight:800;letter-spacing:-.03em}
+/* E motion */
+.parallax{background:linear-gradient(170deg,#0f2e2c,#0a1114);flex-direction:column;overflow:hidden;cursor:pointer}
+.para-layer{position:absolute;border-radius:50%;filter:blur(2px);pointer-events:none}
+.stagger{display:flex;flex-direction:column;gap:10px;width:100%}
+.stagger div{padding:13px 16px;border-radius:12px;border:1px solid var(--line);
+background:rgba(255,255,255,.06);opacity:0;transform:translateY(16px)}
+.stagger.play div{animation:rise .55s ease forwards}
+.spot{background:#0b1018;cursor:pointer}
+.spot::before{content:"";position:absolute;inset:0;opacity:0;transition:opacity .3s;
+background:radial-gradient(240px circle at var(--mx,50%) var(--my,50%),rgba(229,150,84,.35),transparent 70%)}
+.spot:hover::before,.spot:active::before{opacity:1}
+.tilt{width:200px;height:150px;border-radius:18px;display:flex;align-items:center;justify-content:center;
+font-weight:700;cursor:pointer;border:1px solid rgba(255,255,255,.35);transform-style:preserve-3d;
+background:linear-gradient(150deg,rgba(56,189,248,.5),rgba(129,140,248,.4));transition:transform .25s ease}
+/* F index */
+.index{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}
+.index a{display:block;min-height:44px;padding:12px 14px;border-radius:14px;text-decoration:none;color:var(--text);
+background:var(--panel);border:1px solid var(--line);font-size:14px}
+.index a b{color:var(--accent)}
+.index a span{color:var(--muted);display:block;margin-top:2px}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}
+html{scroll-behavior:auto}.reveal,.stagger div,.b7 span{opacity:1;transform:none}}
+</style></head><body>
+<div class="wrap">
+<header><h1>特效样品总汇</h1>
+<p class="lead">灵感库、按钮、背景、组件、动效全在这页，逐个点着看。看中哪个报编号（如 A1、B3、C2），我套到你的 app 上，可组合。全部原生重实现，只借思路与参数。</p></header>
+<nav aria-label="分区导航">
+<a href="#zoneA">A 灵感库</a><a href="#zoneB">B 按钮16</a><a href="#zoneC">C 背景</a>
+<a href="#zoneD">D 组件</a><a href="#zoneE">E 动效</a><a href="#zoneF">F 设计站索引</a></nav>
+<section class="zone" id="zoneA"><h2>A · 灵感库样品</h2>
+<p class="sub">设计灵感库 38 站里能原生重实现的 12 种。</p><div class="grid">
+
+<div class="card"><h3><span class="no">A1</span>液态玻璃</h3><div class="src">Liquid Glass · MIT 开源思路</div>
+<div class="stage liquid-stage"><button class="liquid" id="a1" type="button">液态玻璃按钮</button></div>
+<p class="desc">折射高光+弹簧回弹，苹果液态玻璃质感。</p><div class="count" id="ca1">点击 0 次</div></div>
+
+<div class="card"><h3><span class="no">A2</span>水晶玻璃组件墙</h3><div class="src">UI/UX Studio 存档风格</div>
+<div class="stage wall">
+<div class="glass row"><span>玻璃开关</span><button class="switch" id="a2sw" type="button" role="switch" aria-checked="false" aria-label="玻璃开关"><i></i></button></div>
+<div class="glass"><div class="seg" id="a2seg"><button type="button" class="on">日</button><button type="button">周</button><button type="button">月</button></div></div>
+<div class="glass"><label>玻璃滑杆 <span id="a2val">50</span><input type="range" id="a2range" min="0" max="100" value="50" aria-label="玻璃滑杆"></label></div>
+</div><p class="desc">开关/分段/滑杆全玻璃化，黑底发光描边。</p></div>
+
+<div class="card"><h3><span class="no">A3</span>胶片流水渐变</h3><div class="src">gradient-bg 组件 · 10 组胶片配色</div>
+<div class="stage" id="gradStage"><div id="gradBox"></div>
+<div class="grad-ui"><div class="name" id="gradName">东京午夜</div><div class="dots" id="gradDots"></div></div></div>
+<p class="desc">褶皱光带像流水流动，点圆点切 10 组。</p></div>
+
+<div class="card"><h3><span class="no">A4</span>颗粒渐变</h3><div class="src">Grainient Supply 思路</div>
+<div class="stage grain" id="a4" role="button" tabindex="0" aria-label="颗粒渐变，点击换色相">
+<div class="big">Grain Gradient</div><div>点击换一组色相</div></div>
+<p class="desc">彩色光晕+胶片颗粒，原站下载付费，此为原生复刻。</p><div class="count" id="ca4">色相 0°</div></div>
+
+<div class="card"><h3><span class="no">A5</span>Hero 首屏版式</h3><div class="src">Supahero / Recent Design 思路</div>
+<div class="stage hero"><div class="big">一句话<br>说清<em>价值</em></div>
+<p>大字占满首屏，辅助文一行，主行动一个。</p><button class="btn" id="a5" type="button">开始使用</button></div>
+<p class="desc">官网首屏结构，只借版式。</p><div class="count" id="ca5">点击 0 次</div></div>
+
+<div class="card"><h3><span class="no">A6</span>CTA 区块</h3><div class="src">CTA Gallery 思路</div>
+<div class="stage cta"><div class="big">准备好开始了吗？</div>
+<button class="btn" id="a6" type="button">免费试用</button><small>无需绑卡 · 随时取消</small></div>
+<p class="desc">大标题+强按钮+消除顾虑小字。</p><div class="count" id="ca6">点击 0 次</div></div>
+
+<div class="card"><h3><span class="no">A7</span>滚动动效</h3><div class="src">Scrolltide / DesignBookmark 思路</div>
+<div class="stage" style="padding:0"><div class="scrollbox" id="a7box">
+<div class="reveal">向下滚，元素逐个入场</div><div class="reveal">第二块：淡入+上移</div>
+<div class="reveal">第三块：节奏错开</div><div class="reveal">第四块：滚到底了</div></div></div>
+<p class="desc">框内滚动触发入场，付费库创意原生重实现。</p></div>
+
+<div class="card"><h3><span class="no">A8</span>纸片风翻转</h3><div class="src">Paper Animation 思路</div>
+<div class="stage paper"><button class="flip" id="a8" type="button" aria-label="纸片翻转卡片">
+<span class="face front">点我翻面<br>纸片拼贴风</span><span class="face back">翻过来了<br>折纸质感</span></button></div>
+<p class="desc">CSS 折纸翻转，原站免费带水印，此为本地实现。</p><div class="count" id="ca8">翻转 0 次</div></div>
+
+<div class="card"><h3><span class="no">A9</span>3D 图标风格</h3><div class="src">3D Icons · 免费可商用</div>
+<div class="stage icons">
+<button class="ico a" type="button" data-ico="爱心">♥</button><button class="ico b" type="button" data-ico="星星">★</button>
+<button class="ico c" type="button" data-ico="闪电">⚡</button><button class="ico d" type="button" data-ico="对勾">✓</button></div>
+<p class="desc">拟物高光厚投影。真素材 1440+ 免费商用不用署名。</p><div class="count" id="ca9">点一个图标试试</div></div>
+
+<div class="card"><h3><span class="no">A10</span>落地页版式</h3><div class="src">Landdding 思路</div>
+<div class="stage landing"><div class="tag">晓寒系列</div><div class="big">工具做得好<br>不如发得快</div>
+<p>浅色编辑型：小标签、大标题、一行说明、一个按钮、一排数据。</p>
+<button class="btn" id="a10" type="button">立即体验</button>
+<div class="stats"><span><b>9</b> 平台</span><span><b>1</b> 次填写</span><span><b>0</b> 绑卡</span></div></div>
+<p class="desc">落地页高级结构，只借版式。</p><div class="count" id="ca10">点击 0 次</div></div>
+
+<div class="card"><h3><span class="no">A11</span>发布视频封面</h3><div class="src">Launch Videos 思路</div>
+<div class="stage cover"><div class="big">晓寒发布<br>v1.0 上线</div>
+<button class="play" id="a11" type="button" aria-label="播放演示">▶</button>
+<div class="bar"><i id="a11bar"></i></div></div>
+<p class="desc">大字+播放钮+进度条，点播放看走完。</p><div class="count" id="ca11">未播放</div></div>
+
+<div class="card"><h3><span class="no">A12</span>动效区块展开</h3><div class="src">Motionin 思路</div>
+<div class="stage motion" id="a12">
+<div class="mcard open" role="button" tabindex="0"><div class="t">发布</div><div class="d">一键同步九大平台，文案自动适配。</div></div>
+<div class="mcard" role="button" tabindex="0"><div class="t">修图</div><div class="d">选区、图层、钢笔，PS 式操作。</div></div>
+<div class="mcard" role="button" tabindex="0"><div class="t">词典</div><div class="d">分级词汇与古典文学，游戏化学习。</div></div></div>
+<p class="desc">卡片点击展开、其余收缩。</p></div>
+
+</div></section>
+
+<section class="zone" id="zoneB"><h2>B · 按钮特效 16 种</h2>
+<p class="sub">编号与样板页一致。完整版：<a href="https://hanxiao2006a.github.io/button-effects/" target="_blank" rel="noopener" style="color:var(--accent)">hanxiao2006a.github.io/button-effects</a></p>
+<div class="grid" id="btnGrid"></div></section>
+<section class="zone" id="zoneC"><h2>C · 动态背景</h2>
+<p class="sub">胶片流水见 A3、颗粒渐变见 A4；以下为 ui_design_elements 背景样品。</p><div class="grid">
+
+<div class="card"><h3><span class="no">C1</span>极光玻璃背景</h3><div class="src">React Bits 原理原创</div>
+<div class="stage aurora" id="c1" role="button" tabindex="0" aria-label="极光背景，点击换色">
+<div class="big">Aurora</div><div>点击换一组极光色</div></div>
+<p class="desc">多色光晕缓慢漂移，水晶主题氛围层。</p><div class="count" id="cc1">第 1 组</div></div>
+
+<div class="card"><h3><span class="no">C2</span>网格底纹</h3><div class="src">Magic UI 原理原创</div>
+<div class="stage gridbg" id="c2" role="button" tabindex="0" aria-label="网格背景，点击切换密度">
+<div class="big">Grid</div><div>点击切换网格密度</div></div>
+<p class="desc">科技感网格+顶部辉光，仪表盘/工具页底纹。</p><div class="count" id="cc2">34px 网格</div></div>
+
+<div class="card"><h3><span class="no">C3</span>星尘粒子</h3><div class="src">Magic UI / React Bits 原理原创</div>
+<div class="stage pstage"><canvas id="particles"></canvas>
+<button class="btn" id="c3" type="button" style="position:relative;z-index:1">粒子开关</button></div>
+<p class="desc">Canvas 星尘上浮，开销高，默认可关。</p><div class="count" id="cc3">粒子开</div></div>
+
+<div class="card"><h3><span class="no">C4</span>点阵底纹</h3><div class="src">DotForge 思路原生复刻</div>
+<div class="stage dotbg" id="c4" role="button" tabindex="0" aria-label="点阵背景，点击切换">
+<div class="big">Dots</div><div>点击切换点阵疏密</div></div>
+<p class="desc">均匀点阵背衬，卡片/标题区质感。</p><div class="count" id="cc4">22px 点阵</div></div>
+
+<div class="card"><h3><span class="no">C5</span>光束背景</h3><div class="src">Aceternity 原理原创</div>
+<div class="stage beams" id="c5" role="button" tabindex="0" aria-label="光束背景，点击换色">
+<i style="left:18%"></i><i style="left:45%;animation-delay:-2s"></i><i style="left:72%;animation-delay:-3.5s"></i>
+<div class="big">Beams</div><div>点击换光束颜色</div></div>
+<p class="desc">斜射光束呼吸明暗，首屏氛围。</p><div class="count" id="cc5">暖金光束</div></div>
+
+</div></section>
+
+<section class="zone" id="zoneD"><h2>D · UI 组件</h2>
+<p class="sub">水晶玻璃墙见 A2、液态玻璃见 A1；以下为组件样品。</p><div class="grid">
+
+<div class="card"><h3><span class="no">D1</span>导航胶囊</h3><div class="src">UI/UX Studio 存档风格</div>
+<div class="stage wall"><div class="navpill" id="d1">
+<button type="button" class="on">首页</button><button type="button">发布</button>
+<button type="button">历史</button><button type="button">设置</button></div></div>
+<p class="desc">玻璃胶囊导航，选中态实心高亮。</p><div class="count" id="cd1">当前：首页</div></div>
+
+<div class="card"><h3><span class="no">D2</span>Dock 放大导航</h3><div class="src">Cult UI / Magic UI · MIT 适配</div>
+<div class="stage wall"><div class="dock" id="d2">
+<button type="button" style="background:linear-gradient(150deg,#fda4af,#e11d48)" data-n="词典">词</button>
+<button type="button" style="background:linear-gradient(150deg,#7dd3fc,#2563eb)" data-n="财务">财</button>
+<button type="button" style="background:linear-gradient(150deg,#fde68a,#d97706)" data-n="修图">图</button>
+<button type="button" style="background:linear-gradient(150deg,#6ee7b7,#059669)" data-n="发布">发</button></div></div>
+<p class="desc">苹果 Dock 式悬停/按下放大，底部导航。</p><div class="count" id="cd2">点一个图标</div></div>
+
+<div class="card"><h3><span class="no">D3</span>Bento 网格</h3><div class="src">Magic UI / Aceternity 原理原创</div>
+<div class="stage"><div class="bento" id="d3">
+<div class="wide" role="button" tabindex="0"><b>今日任务</b><br>大小格表达主次</div>
+<div role="button" tabindex="0">战绩</div><div role="button" tabindex="0">生词本</div>
+<div role="button" tabindex="0">游戏</div><div role="button" tabindex="0">设置</div></div></div>
+<p class="desc">首页板块入口升级形态，点格子有反馈。</p><div class="count" id="cd3">点一个格子</div></div>
+
+<div class="card"><h3><span class="no">D4</span>骨架微光</h3><div class="src">Magic UI · MIT 适配</div>
+<div class="stage" style="flex-direction:column"><div class="shimmer" id="d4box">
+<i style="width:55%"></i><i></i><i style="width:80%"></i><i style="width:65%"></i></div>
+<button class="btn" id="d4" type="button">模拟加载完成</button></div>
+<p class="desc">加载占位微光扫过，点按钮出内容。</p><div class="count" id="cd4">加载中…</div></div>
+
+<div class="card"><h3><span class="no">D5</span>数字滚动</h3><div class="src">Magic UI / Motion Primitives · MIT 适配</div>
+<div class="stage" style="flex-direction:column"><div class="ticker" id="d5num">0</div>
+<button class="btn" id="d5" type="button">滚动到 12,800</button></div>
+<p class="desc">战绩/词数数字动画增长。</p><div class="count" id="cd5">已掌握词数</div></div>
+
+</div></section>
+
+<section class="zone" id="zoneE"><h2>E · 动效样品</h2>
+<p class="sub">滚动入场见 A7；磁吸/倾斜/逐字/灵动岛也在 B 区按钮里有对应编号。</p><div class="grid">
+
+<div class="card"><h3><span class="no">E1</span>视差漂移</h3><div class="src">Motion 思路</div>
+<div class="stage parallax" id="e1" role="button" tabindex="0" aria-label="视差，点击触发漂移">
+<span class="para-layer" data-depth="14" style="width:120px;height:120px;left:12%;top:16%;background:rgba(45,212,191,.5)"></span>
+<span class="para-layer" data-depth="30" style="width:76px;height:76px;right:16%;top:24%;background:rgba(229,150,84,.6)"></span>
+<span class="para-layer" data-depth="48" style="width:44px;height:44px;left:44%;bottom:16%;background:rgba(244,114,182,.65)"></span>
+<div class="big" style="position:relative">Parallax</div><div style="position:relative">移动手指/鼠标或点击</div></div>
+<p class="desc">多层元素按深度反向漂移。</p><div class="count" id="ce1">未触发</div></div>
+
+<div class="card"><h3><span class="no">E2</span>磁吸按钮</h3><div class="src">Motion Primitives / Cult · MIT 适配（同 B4）</div>
+<div class="stage"><button class="bbtn b4" id="e2" type="button">靠近我试试</button></div>
+<p class="desc">指针靠近时按钮被吸过去，松开回弹。</p><div class="count" id="ce2">点击 0 次</div></div>
+
+<div class="card"><h3><span class="no">E3</span>3D 倾斜卡</h3><div class="src">Aceternity / React Bits 原理原创（同 B6）</div>
+<div class="stage" style="perspective:700px"><div class="tilt" id="e3" role="button" tabindex="0">倾斜卡片<br>移动指针</div></div>
+<p class="desc">卡片随指针 3D 倾斜+反光。</p><div class="count" id="ce3">未触发</div></div>
+
+<div class="card"><h3><span class="no">E4</span>逐字浮现</h3><div class="src">Motion Primitives · MIT 适配（同 B7）</div>
+<div class="stage" style="flex-direction:column"><div class="big b7" id="e4text">晓寒词典</div>
+<button class="btn" id="e4" type="button">重播逐字</button></div>
+<p class="desc">标题逐字升起，适合单词/标题入场。</p><div class="count" id="ce4">播放 0 次</div></div>
+
+<div class="card"><h3><span class="no">E5</span>灵动岛提示</h3><div class="src">Cult UI · MIT 适配（同 B16）</div>
+<div class="stage"><button class="btn" id="e5" type="button">弹出灵动岛</button></div>
+<p class="desc">顶部胶囊展开提示，答对/完成反馈。</p><div class="count" id="ce5">弹出 0 次</div></div>
+
+<div class="card"><h3><span class="no">E6</span>交错入场</h3><div class="src">Motion Primitives · MIT 适配</div>
+<div class="stage" style="flex-direction:column"><div class="stagger" id="e6list">
+<div>第一项</div><div>第二项</div><div>第三项</div><div>第四项</div></div>
+<button class="btn" id="e6" type="button">重播入场</button></div>
+<p class="desc">列表逐项错峰升起。</p><div class="count" id="ce6">播放 0 次</div></div>
+
+<div class="card"><h3><span class="no">E7</span>聚光灯卡片</h3><div class="src">Aceternity 原理原创（同 B15）</div>
+<div class="stage spot" id="e7" role="button" tabindex="0" aria-label="聚光灯卡片">
+<div class="big">Spotlight</div><div>移动指针/手指，光跟着走</div></div>
+<p class="desc">卡片内光斑跟随指针，入口卡质感。</p><div class="count" id="ce7">未触发</div></div>
+
+</div></section>
+
+<section class="zone" id="zoneF"><h2>F · 设计站索引（38 站）</h2>
+<p class="sub">点开原站看案例。免费边界与 license 已核实存档，付费站只借思路。</p>
+<div class="index" id="siteIndex"></div></section>
+
+<footer><strong>看中哪个报编号</strong>（如 A1 液态玻璃、B3 水晶玻璃、C1 极光、D2 Dock、E5 灵动岛），我套到你的 app 上，可组合，颜色跟随 app 主题。
+说明：样品全部原生重实现、只借思路与参数；MIT 来源（Liquid Glass、Motion Primitives、Cult UI、Magic UI 免费项）保留许可思路，3D Icons 素材免费可商用；React Bits/Aceternity 只借原理不复制源码；付费站未购买未注册，案例版权归原作者。</footer>
+</div>
+<div id="toast" role="status"></div><div id="island" role="status"></div>
+<script>
+/* gradient-bg.js — 电影胶片级动态渐变背景组件（零依赖，流水褶皱版）
+   用法：
+     GradientBG.mount(document.body);        // 挂载为全屏背景（或传任意容器元素）
+     GradientBG.set(0);                      // 切换到第 0 组（0..9），平滑过渡
+     GradientBG.next(); GradientBG.prev();   // 上一组 / 下一组
+     GradientBG.current();                   // 当前组序号
+     GradientBG.palettes;                    // 10 组配色数据
+     GradientBG.onChange = function(i, p){}  // 切换回调（可选）
+   选项（mount 第二个参数，可选）：
+     { index: 0,          // 初始组
+       card: true,        // 是否画中央圆角亮卡片（原视频效果）；纯背景用 false
+       speed: 1 }         // 流动速度倍率
+     GradientBG.setCard({x,y,w,h,r})  // 卡片位置（相对容器 0..1，左上原点，r 为圆角 px）
+   说明：10 组色值全部为 X 原视频（1620x1080）画面底部标注值，逐帧读出校准；
+   原视频顺序 Parisian Dawn 为 01、Seoul Afterglow 为 10，本组件沿用上一版顺序（Nordic Winter 起）。
+   原理：WebGL fragment shader——多层正弦波 + fbm 噪声域扭曲生成竖向丝绸褶皱光带，
+   像流水/幕布一样缓慢横向流动，4 色按明暗映射（左亮→右暗）；卡片内亮色渐变、
+   卡片外同色系深色氛围+柔和光束；切换时颜色逐帧插值过渡。
+   无 WebGL 时自动降级 canvas 2D（竖向波纹光带近似）。
+   性能：分辨率上限（像素比≤1.25、最长边≤1920），页面不可见自动暂停，移动端友好。
+   颗粒与暗角由 gradient-bg.css 提供。 */
+(function (global) {
+  'use strict';
+
+  var PALETTES = [
+    { en: 'Nordic Winter', zh: '北欧冬日', colors: ['#EFF4F6', '#9CB8C6', '#335B5E', '#0D171C'] },
+    { en: 'Tokyo Midnight', zh: '东京午夜', colors: ['#F4E6D2', '#E59654', '#1F6E6A', '#0A1114'] },
+    { en: 'California Haze', zh: '加州雾霭', colors: ['#FCE3C4', '#E08266', '#6A587B', '#181722'] },
+    { en: 'Hong Kong 1962', zh: '香港1962', colors: ['#F7DFC2', '#B23532', '#265952', '#120A0A'] },
+    { en: 'Arrakis Gold', zh: '厄拉科斯金', colors: ['#FAF0DC', '#E2AF6F', '#9E5B34', '#1A130F'] },
+    { en: 'Ocean Solitude', zh: '海洋孤独', colors: ['#EAF3F5', '#78B0BE', '#244A73', '#07111F'] },
+    { en: 'Silver Gelatin', zh: '银盐胶片', colors: ['#F4F3EE', '#BAB8B1', '#545558', '#0D0E10'] },
+    { en: 'Roman Afternoon', zh: '罗马午后', colors: ['#FAF1E1', '#D97B54', '#5E6B47', '#1C1612'] },
+    { en: 'Seoul Afterglow', zh: '首尔余晖', colors: ['#F2EDF6', '#D47B9E', '#3A589C', '#0C1020'] },
+    { en: 'Parisian Dawn', zh: '巴黎黎明', colors: ['#F8F2EC', '#D6A4A8', '#5E758E', '#171C24'] }
+  ];
+
+  function hexToRgb(hex) {
+    var n = parseInt(hex.slice(1), 16);
+    return [(n >> 16) & 255, (n >> 8) & 255, n & 255];
+  }
+  function lerp(a, b, t) { return a + (b - a) * t; }
+  function easeInOut(t) { return t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2; }
+
+  var VERT = [
+    'attribute vec2 aPos;',
+    'void main(){ gl_Position = vec4(aPos, 0.0, 1.0); }'
+  ].join('\n');
+
+  var FRAG = [
+    'precision highp float;',
+    'uniform vec2 uRes;',
+    'uniform float uTime;',
+    'uniform vec3 uC0; uniform vec3 uC1; uniform vec3 uC2; uniform vec3 uC3;',
+    'uniform vec4 uCard;   // x,y,w,h 相对坐标（左上原点）',
+    'uniform float uRadius; // 圆角（相对高度）',
+    'uniform float uCardOn;',
+    '',
+    'float hash(vec2 p){ return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }',
+    'float noise(vec2 p){',
+    '  vec2 i = floor(p), f = fract(p);',
+    '  vec2 u = f * f * (3.0 - 2.0 * f);',
+    '  return mix(mix(hash(i), hash(i + vec2(1,0)), u.x),',
+    '             mix(hash(i + vec2(0,1)), hash(i + vec2(1,1)), u.x), u.y);',
+    '}',
+    'float fbm(vec2 p){',
+    '  float v = 0.0, a = 0.55;',
+    '  for(int i = 0; i < 4; i++){ v += a * noise(p); p = p * 2.03 + vec2(17.3, 9.1); a *= 0.5; }',
+    '  return v;',
+    '}',
+    '// 4 色明暗映射：左亮（高光）→ 主色 → 过渡 → 深底',
+    'vec3 ramp(float t){',
+    '  vec3 c = mix(uC0, uC1, smoothstep(0.02, 0.46, t));',
+    '  c = mix(c, uC2, smoothstep(0.46, 0.80, t));',
+    '  c = mix(c, uC3, smoothstep(0.80, 1.04, t));',
+    '  return c;',
+    '}',
+    'float sdRoundBox(vec2 p, vec2 b, float r){',
+    '  vec2 q = abs(p) - b + r;',
+    '  return length(max(q, 0.0)) + min(max(q.x, q.y), 0.0) - r;',
+    '}',
+    '',
+    'void main(){',
+    '  vec2 uv = gl_FragCoord.xy / uRes;          // y 向上',
+    '  float aspect = uRes.x / uRes.y;',
+    '  float t = uTime;',
+    '  vec2 p = vec2(uv.x * aspect, uv.y);',
+    '',
+    '  // —— 流水域扭曲：噪声缓慢漂移，把竖向光带揉成丝绸褶皱 ——',
+    '  float w1 = fbm(vec2(p.x * 1.35 + t * 0.045, p.y * 1.05 - t * 0.028));',
+    '  float w2 = fbm(vec2(p.x * 2.6 - t * 0.06,  p.y * 1.7  + t * 0.035) + w1 * 1.6);',
+    '  float sway = sin(uv.y * 2.6 + t * 0.32 + w1 * 3.0) * 0.012;',
+    '  float fx = uv.x + (w1 - 0.5) * 0.09 + (w2 - 0.5) * 0.035 + sway;',
+    '',
+    '  // —— 竖向褶皱光带：多层正弦，缓慢横向流动 ——',
+    '  float ph1 = fx * 20.0 + w2 * 3.2 - t * 0.42;',
+    '  float ph2 = fx * 43.0 + w1 * 4.5 - t * 0.66;',
+    '  float ph3 = fx * 8.5  + w1 * 4.0  - t * 0.22;',
+    '  float fold = sin(ph1) * 0.62 + sin(ph2) * 0.24 + sin(ph3) * 0.55;',
+    '  float shade = 0.95 + fold * 0.058;',
+    '  // 褶皱脊线高光：细亮线，像丝绸反光',
+    '  float ridge = pow(max(0.0, sin(ph1 + 1.35)), 18.0) * 0.075',
+    '              + pow(max(0.0, sin(ph2 + 1.35)), 26.0) * 0.04;',
+    '',
+    '  // —— 卡片内：亮色流水渐变 ——',
+    '  vec3 inside = ramp(fx * 1.02 - 0.03) * shade;',
+    '  inside += uC0 * ridge * smoothstep(0.15, 0.75, uv.x); // 右半褶皱更明显（同原视频）',
+    '  inside *= 0.96 + 0.08 * uv.y;                          // 上方略亮',
+    '',
+    '  // —— 卡片外：同色系深色氛围 + 柔和竖向光束 ——',
+    '  float beam = pow(0.5 + 0.5 * sin(fx * 9.0 + w1 * 5.0 - t * 0.20), 3.0);',
+    '  vec3 outside = mix(uC3, uC2, 0.35 + 0.45 * w2);',
+    '  outside += uC1 * beam * 0.22;',
+    '  outside += uC0 * ridge * 0.5;',
+    '  outside *= 0.82 + 0.30 * shade;',
+    '  outside = mix(outside, uC3 * 0.72, smoothstep(0.55, 1.0, distance(uv, vec2(0.5, 0.52))));',
+    '',
+    '  vec3 col = outside;',
+    '  if (uCardOn > 0.5) {',
+    '    // 卡片矩形（换算到 y 向上坐标系，按高度归一化算 SDF）',
+    '    vec2 cMin = vec2(uCard.x, 1.0 - uCard.y - uCard.w);',
+    '    vec2 cSize = vec2(uCard.z, uCard.w);',
+    '    vec2 cp = (uv - cMin - cSize * 0.5) * vec2(aspect, 1.0);',
+    '    vec2 half_ = cSize * 0.5 * vec2(aspect, 1.0);',
+    '    float d = sdRoundBox(cp, half_, uRadius);',
+    '    float aa = 1.6 / uRes.y;',
+    '    float mask = 1.0 - smoothstep(-aa, aa, d);',
+    '    // 卡片投影：外侧近处压暗',
+    '    float shadow = (1.0 - mask) * (1.0 - smoothstep(0.0, 0.045, d)) * 0.35;',
+    '    col = mix(col * (1.0 - shadow), inside, mask);',
+    '    // 卡片描边微光',
+    '    float edge = (1.0 - smoothstep(0.0, aa * 2.2, abs(d))) * 0.22;',
+    '    col += uC0 * edge;',
+    '  } else {',
+    '    col = inside * 0.92 + outside * 0.18;',
+    '  }',
+    '',
+    '  // 胶片颗粒（shader 内细颗粒，与 CSS 颗粒叠加）',
+    '  float grain = hash(gl_FragCoord.xy + fract(t) * 371.0) - 0.5;',
+    '  col += grain * 0.028;',
+    '  // 暗角',
+    '  col *= 1.0 - 0.32 * smoothstep(0.45, 1.05, distance(uv, vec2(0.5)));',
+    '  gl_FragColor = vec4(col, 1.0);',
+    '}'
+  ].join('\n');
+
+  var state = {
+    mounted: false, wrap: null, canvas: null,
+    gl: null, prog: null, uni: {}, ctx2d: null,
+    index: 0, raf: 0, running: false, t0: 0, speed: 1,
+    from: null, to: null, transStart: 0, transDur: 1400,
+    cur: PALETTES[0].colors.map(hexToRgb),
+    card: { x: 0.06, y: 0.15, w: 0.88, h: 0.47, r: 28 },
+    cardOn: true
+  };
+
+  function resize() {
+    if (!state.canvas) return;
+    var rect = state.wrap.getBoundingClientRect();
+    var dpr = Math.min(global.devicePixelRatio || 1, 1.25);
+    var w = Math.max(2, Math.round(rect.width * dpr));
+    var h = Math.max(2, Math.round(rect.height * dpr));
+    var maxSide = 1920, m = Math.max(w, h);
+    if (m > maxSide) { w = Math.round(w * maxSide / m); h = Math.round(h * maxSide / m); }
+    if (state.canvas.width !== w || state.canvas.height !== h) {
+      state.canvas.width = w;
+      state.canvas.height = h;
+      if (state.gl) state.gl.viewport(0, 0, w, h);
+    }
+  }
+
+  function updateColors(now) {
+    if (state.from && state.to) {
+      var t = Math.min(1, (now - state.transStart) / state.transDur);
+      var e = easeInOut(t);
+      for (var i = 0; i < 4; i++) {
+        for (var c = 0; c < 3; c++) {
+          state.cur[i][c] = lerp(state.from[i][c], state.to[i][c], e);
+        }
+      }
+      if (t >= 1) { state.from = null; state.to = null; }
+    }
+  }
+
+  function drawGL(now) {
+    var gl = state.gl, u = state.uni;
+    gl.useProgram(state.prog);
+    gl.uniform2f(u.uRes, state.canvas.width, state.canvas.height);
+    gl.uniform1f(u.uTime, (now - state.t0) / 1000 * state.speed);
+    for (var i = 0; i < 4; i++) {
+      var c = state.cur[i];
+      gl.uniform3f(u['uC' + i], c[0] / 255, c[1] / 255, c[2] / 255);
+    }
+    var rect = state.wrap.getBoundingClientRect();
+    gl.uniform4f(u.uCard, state.card.x, state.card.y, state.card.w, state.card.h);
+    gl.uniform1f(u.uRadius, rect.height ? state.card.r / rect.height : 0.03);
+    gl.uniform1f(u.uCardOn, state.cardOn ? 1 : 0);
+    gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+  }
+
+  // 无 WebGL 降级：2D 竖向波纹光带 + 横向明暗映射
+  function draw2D(now) {
+    var ctx = state.ctx2d, w = state.canvas.width, h = state.canvas.height;
+    if (!w || !h) return;
+    var t = (now - state.t0) / 1000 * state.speed;
+    function css(c, a) { return 'rgba(' + (c[0] | 0) + ',' + (c[1] | 0) + ',' + (c[2] | 0) + ',' + a + ')'; }
+    var g = ctx.createLinearGradient(0, 0, w, 0);
+    g.addColorStop(0, css(state.cur[0], 1));
+    g.addColorStop(0.46, css(state.cur[1], 1));
+    g.addColorStop(0.8, css(state.cur[2], 1));
+    g.addColorStop(1, css(state.cur[3], 1));
+    ctx.fillStyle = g;
+    ctx.fillRect(0, 0, w, h);
+    var bands = 46;
+    for (var i = 0; i < bands; i++) {
+      var bx = (i / bands + Math.sin(t * 0.07 + i * 1.7) * 0.012) * w;
+      var bw = w / bands * (1.6 + Math.sin(i * 2.3 + t * 0.11) * 0.7);
+      var light = i % 2 === 0;
+      var bg = ctx.createLinearGradient(bx - bw, 0, bx + bw, 0);
+      bg.addColorStop(0, 'rgba(255,255,255,0)');
+      bg.addColorStop(0.5, light ? 'rgba(255,255,255,0.10)' : 'rgba(0,0,0,0.12)');
+      bg.addColorStop(1, 'rgba(255,255,255,0)');
+      ctx.fillStyle = bg;
+      ctx.beginPath();
+      for (var y = 0; y <= h; y += h / 12) {
+        var xo = Math.sin(y / h * 4.2 + t * 0.35 + i * 0.9) * w * 0.008;
+        if (y === 0) ctx.moveTo(bx - bw + xo, y); else ctx.lineTo(bx - bw + xo, y);
+      }
+      for (var y2 = h; y2 >= 0; y2 -= h / 12) {
+        var xo2 = Math.sin(y2 / h * 4.2 + t * 0.35 + i * 0.9) * w * 0.008;
+        ctx.lineTo(bx + bw + xo2, y2);
+      }
+      ctx.closePath();
+      ctx.fill();
+    }
+    if (state.cardOn) {
+      // 卡外压暗，突出中央亮卡
+      ctx.fillStyle = css(state.cur[3], 0.55);
+      var cx = state.card.x * w, cy = state.card.y * h;
+      var cw = state.card.w * w, ch = state.card.h * h, r = state.card.r;
+      ctx.beginPath();
+      ctx.rect(0, 0, w, h);
+      ctx.moveTo(cx + r, cy);
+      ctx.arcTo(cx + cw, cy, cx + cw, cy + ch, r);
+      ctx.arcTo(cx + cw, cy + ch, cx, cy + ch, r);
+      ctx.arcTo(cx, cy + ch, cx, cy, r);
+      ctx.arcTo(cx, cy, cx + cw, cy, r);
+      ctx.closePath();
+      ctx.fill('evenodd');
+    }
+  }
+
+  function loop(now) {
+    if (!state.running) return;
+    updateColors(now);
+    if (state.gl) drawGL(now); else draw2D(now);
+    state.raf = requestAnimationFrame(loop);
+  }
+  function start() {
+    if (state.running) return;
+    state.running = true;
+    state.raf = requestAnimationFrame(loop);
+  }
+  function stop() {
+    state.running = false;
+    if (state.raf) cancelAnimationFrame(state.raf);
+  }
+
+  function initGL(canvas) {
+    var gl = null;
+    try {
+      gl = canvas.getContext('webgl', { antialias: false, alpha: false }) ||
+           canvas.getContext('experimental-webgl', { antialias: false, alpha: false });
+    } catch (e) { gl = null; }
+    if (!gl) return false;
+    function shader(type, src) {
+      var s = gl.createShader(type);
+      gl.shaderSource(s, src);
+      gl.compileShader(s);
+      if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) return null;
+      return s;
+    }
+    var vs = shader(gl.VERTEX_SHADER, VERT);
+    var fs = shader(gl.FRAGMENT_SHADER, FRAG);
+    if (!vs || !fs) return false;
+    var prog = gl.createProgram();
+    gl.attachShader(prog, vs);
+    gl.attachShader(prog, fs);
+    gl.linkProgram(prog);
+    if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) return false;
+    var buf = gl.createBuffer();
+    gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
+    var loc = gl.getAttribLocation(prog, 'aPos');
+    gl.enableVertexAttribArray(loc);
+    gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+    state.gl = gl;
+    state.prog = prog;
+    ['uRes', 'uTime', 'uC0', 'uC1', 'uC2', 'uC3', 'uCard', 'uRadius', 'uCardOn'].forEach(function (name) {
+      state.uni[name] = gl.getUniformLocation(prog, name);
+    });
+    canvas.addEventListener('webglcontextlost', function (e) {
+      e.preventDefault();
+      state.gl = null;
+      state.ctx2d = canvas.getContext('2d');
+    });
+    return true;
+  }
+
+  var GradientBG = {
+    palettes: PALETTES,
+    onChange: null,
+
+    mount: function (el, opts) {
+      opts = opts || {};
+      if (state.mounted) return GradientBG;
+      var host = el || document.body;
+      var wrap = document.createElement('div');
+      wrap.className = 'gradient-bg';
+      if (host === document.body) {
+        wrap.style.position = 'fixed';
+        wrap.style.zIndex = '-1';
+      }
+      var canvas = document.createElement('canvas');
+      var grain = document.createElement('div');
+      grain.className = 'gb-grain';
+      var vig = document.createElement('div');
+      vig.className = 'gb-vignette';
+      wrap.appendChild(canvas);
+      wrap.appendChild(grain);
+      wrap.appendChild(vig);
+      if (host.firstChild) host.insertBefore(wrap, host.firstChild);
+      else host.appendChild(wrap);
+      state.wrap = wrap;
+      state.canvas = canvas;
+      state.mounted = true;
+      state.t0 = performance.now();
+      if (typeof opts.index === 'number') {
+        state.index = ((opts.index % 10) + 10) % 10;
+        state.cur = PALETTES[state.index].colors.map(hexToRgb);
+      }
+      if (opts.card === false) state.cardOn = false;
+      if (typeof opts.speed === 'number' && opts.speed > 0) state.speed = opts.speed;
+      if (!initGL(canvas)) state.ctx2d = canvas.getContext('2d');
+      resize();
+      window.addEventListener('resize', resize);
+      document.addEventListener('visibilitychange', function () {
+        if (document.hidden) stop(); else start();
+      });
+      start();
+      return GradientBG;
+    },
+
+    setCard: function (card) {
+      if (!card) return GradientBG;
+      ['x', 'y', 'w', 'h', 'r'].forEach(function (k) {
+        if (typeof card[k] === 'number') state.card[k] = card[k];
+      });
+      state.cardOn = true;
+      return GradientBG;
+    },
+
+    set: function (i) {
+      var idx = ((i % 10) + 10) % 10;
+      if (idx === state.index && !state.to) return GradientBG;
+      state.from = state.cur.map(function (c) { return c.slice(); });
+      state.to = PALETTES[idx].colors.map(hexToRgb);
+      state.transStart = performance.now();
+      state.index = idx;
+      if (typeof GradientBG.onChange === 'function') {
+        GradientBG.onChange(idx, PALETTES[idx]);
+      }
+      return GradientBG;
+    },
+    next: function () { return GradientBG.set(state.index + 1); },
+    prev: function () { return GradientBG.set(state.index - 1); },
+    current: function () { return state.index; }
+  };
+
+  global.GradientBG = GradientBG;
+})(typeof window !== 'undefined' ? window : this);
+
+</script>
+<script>
+(function(){
+'use strict';
+var toast=document.getElementById('toast'),tt=null;
+function showToast(m){toast.textContent=m;toast.classList.add('show');clearTimeout(tt);
+tt=setTimeout(function(){toast.classList.remove('show')},1800);}
+function counter(id,out,label){var n=0;document.getElementById(id).addEventListener('click',function(){
+n++;document.getElementById(out).textContent=label+' '+n+' 次';showToast(label+' '+n+' 次');});}
+counter('a1','ca1','液态玻璃点击');counter('a5','ca5','Hero 点击');
+counter('a6','ca6','CTA 点击');counter('a10','ca10','落地页点击');
+/* A2 */
+var sw=document.getElementById('a2sw');
+sw.addEventListener('click',function(){var on=sw.getAttribute('aria-checked')!=='true';
+sw.setAttribute('aria-checked',String(on));showToast('玻璃开关 '+(on?'开':'关'));});
+var seg=document.getElementById('a2seg');
+Array.prototype.forEach.call(seg.children,function(b){b.addEventListener('click',function(){
+Array.prototype.forEach.call(seg.children,function(x){x.classList.remove('on')});
+b.classList.add('on');showToast('已选「'+b.textContent+'」');});});
+var range=document.getElementById('a2range'),rval=document.getElementById('a2val');
+range.addEventListener('input',function(){rval.textContent=range.value;});
+range.addEventListener('change',function(){showToast('滑杆值 '+range.value);});
+/* A3 gradient */
+var gradName=document.getElementById('gradName'),dots=document.getElementById('gradDots');
+if(window.GradientBG){GradientBG.mount(document.getElementById('gradBox'),{index:1,card:false});
+GradientBG.palettes.forEach(function(p,i){var d=document.createElement('button');d.type='button';
+d.style.background='linear-gradient(140deg,'+p.colors[1]+','+p.colors[2]+')';
+d.setAttribute('aria-label',p.zh);if(i===1)d.className='on';
+d.addEventListener('click',function(){GradientBG.set(i);gradName.textContent=p.zh+' · '+p.en;
+Array.prototype.forEach.call(dots.children,function(x){x.classList.remove('on')});
+d.classList.add('on');showToast(p.zh+' '+p.colors.join(' '));});dots.appendChild(d);});
+gradName.textContent=GradientBG.palettes[1].zh+' · '+GradientBG.palettes[1].en;}
+/* A4 */
+var hue=0,grain=document.getElementById('a4');
+function grainShift(){hue=(hue+40)%360;grain.style.filter='hue-rotate('+hue+'deg)';
+document.getElementById('ca4').textContent='色相 '+hue+'°';showToast('颗粒渐变色相 '+hue+'°');}
+grain.addEventListener('click',grainShift);
+grain.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();grainShift();}});
+/* A7 */
+var box=document.getElementById('a7box');
+function revealCheck(){var br=box.getBoundingClientRect();
+Array.prototype.forEach.call(box.querySelectorAll('.reveal'),function(el){
+if(el.getBoundingClientRect().top<br.bottom-10)el.classList.add('in');});}
+box.addEventListener('scroll',revealCheck);revealCheck();
+/* A8 */
+var flips=0,flip=document.getElementById('a8');
+flip.addEventListener('click',function(){flip.classList.toggle('flipped');flips++;
+document.getElementById('ca8').textContent='翻转 '+flips+' 次';showToast('纸片翻转 '+flips+' 次');});
+/* A9 */
+Array.prototype.forEach.call(document.querySelectorAll('.ico'),function(b){
+b.addEventListener('click',function(){document.getElementById('ca9').textContent='点了「'+b.getAttribute('data-ico')+'」图标';
+showToast(b.getAttribute('data-ico')+' 图标');});});
+/* A11 */
+var playing=false,timer=null,prog=0,bar=document.getElementById('a11bar'),
+playBtn=document.getElementById('a11'),ca11=document.getElementById('ca11');
+playBtn.addEventListener('click',function(){
+if(playing){clearInterval(timer);playing=false;playBtn.textContent='▶';ca11.textContent='已暂停 '+prog+'%';return;}
+if(prog>=100)prog=0;playing=true;playBtn.textContent='❚❚';
+timer=setInterval(function(){prog+=4;bar.style.width=prog+'%';
+if(prog>=100){prog=100;bar.style.width='100%';clearInterval(timer);playing=false;
+playBtn.textContent='↻';ca11.textContent='播放完成';showToast('发布视频演示完成');}
+else ca11.textContent='播放中 '+prog+'%';},120);});
+/* A12 */
+var mcards=document.querySelectorAll('#a12 .mcard');
+function openCard(card){Array.prototype.forEach.call(mcards,function(x){x.classList.remove('open')});
+card.classList.add('open');showToast('展开「'+card.querySelector('.t').textContent+'」');}
+Array.prototype.forEach.call(mcards,function(card){
+card.addEventListener('click',function(){openCard(card);});
+card.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();openCard(card);}});});
+/* B buttons */
+var BTNS=[[1,'霓虹描边发光'],[2,'流光边框'],[3,'水晶玻璃拟态'],[4,'磁吸按钮'],[5,'涟漪扩散'],
+[6,'3D 倾斜'],[7,'文字逐字浮现'],[8,'渐变流动'],[9,'粒子爆裂'],[10,'弹性缩放'],[11,'扫光高光'],
+[12,'描边填充'],[13,'阴影浮起'],[14,'胶片渐变流水'],[15,'聚光灯跟随'],[16,'灵动岛提示']];
+var grid=document.getElementById('btnGrid'),island=document.getElementById('island'),it=null;
+function showIsland(m){island.textContent=m;island.classList.add('show');clearTimeout(it);
+it=setTimeout(function(){island.classList.remove('show')},2000);}
+BTNS.forEach(function(pair){var n=pair[0],name=pair[1],clicks=0;
+var card=document.createElement('div');card.className='card';
+card.innerHTML='<h3><span class="no">B'+n+'</span>'+name+'</h3><div class="src">按钮样板 '+n+' 号</div>';
+var stage=document.createElement('div');stage.className='stage';
+var btn=document.createElement('button');btn.type='button';btn.className='bbtn b'+n;btn.id='btn'+n;
+btn.textContent=name;
+var cnt=document.createElement('div');cnt.className='count';cnt.textContent='点击 0 次';
+stage.appendChild(btn);card.appendChild(stage);card.appendChild(cnt);grid.appendChild(card);
+if(n===7){btn.innerHTML='';'逐字浮现'.split('').forEach(function(ch,i){
+var s=document.createElement('span');s.textContent=ch;s.style.animationDelay=(i*0.09)+'s';btn.appendChild(s);});
+btn.classList.add('play');}
+btn.addEventListener('click',function(ev){clicks++;cnt.textContent='点击 '+clicks+' 次';
+showToast('B'+n+' '+name+' '+clicks+' 次');
+if(n===5){var r=btn.getBoundingClientRect(),rip=document.createElement('span');rip.className='rip';
+var size=Math.max(r.width,r.height);rip.style.width=rip.style.height=size+'px';
+rip.style.left=((ev.clientX||r.left+r.width/2)-r.left-size/2)+'px';
+rip.style.top=((ev.clientY||r.top+r.height/2)-r.top-size/2)+'px';
+btn.appendChild(rip);setTimeout(function(){rip.remove()},650);}
+if(n===7){btn.classList.remove('play');void btn.offsetWidth;btn.classList.add('play');}
+if(n===9){for(var i=0;i<16;i++){(function(){var p=document.createElement('span');p.className='particle';
+p.style.background=['#f59e0b','#dc2626','#fde68a','#fff'][i%4];
+p.style.left='50%';p.style.top='50%';stage.appendChild(p);
+var ang=Math.random()*Math.PI*2,dist=60+Math.random()*70;
+if(p.animate)p.animate([{transform:'translate(0,0)',opacity:1},
+{transform:'translate('+Math.cos(ang)*dist+'px,'+Math.sin(ang)*dist+'px)',opacity:0}],
+{duration:650,easing:'cubic-bezier(.2,.8,.3,1)'}).onfinish=function(){p.remove()};
+else setTimeout(function(){p.remove()},50);})();}}
+if(n===16)showIsland('灵动岛：操作成功 ✓');});
+if(n===4||n===6||n===15){btn.addEventListener('pointermove',function(ev){
+var r=btn.getBoundingClientRect(),x=(ev.clientX-r.left)/r.width-.5,y=(ev.clientY-r.top)/r.height-.5;
+if(n===4)btn.style.transform='translate('+x*22+'px,'+y*16+'px)';
+if(n===6)btn.style.transform='rotateY('+x*26+'deg) rotateX('+(-y*22)+'deg)';
+if(n===15){btn.style.setProperty('--mx',((x+.5)*100)+'%');btn.style.setProperty('--my',((y+.5)*100)+'%');}});
+btn.addEventListener('pointerleave',function(){btn.style.transform='';});}
+});
+/* C backgrounds */
+var aurora=document.getElementById('c1'),aurN=1;
+function aurShift(){aurN=aurN%3+1;aurora.style.filter='hue-rotate('+((aurN-1)*70)+'deg)';
+document.getElementById('cc1').textContent='第 '+aurN+' 组';showToast('极光第 '+aurN+' 组');}
+aurora.addEventListener('click',aurShift);
+aurora.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();aurShift();}});
+var gridSizes=[34,22,52],gi=0,gridbg=document.getElementById('c2');
+function gridShift(){gi=(gi+1)%3;var s=gridSizes[gi];
+gridbg.style.backgroundSize=s+'px '+s+'px,'+s+'px '+s+'px,100% 100%,100% 100%';
+document.getElementById('cc2').textContent=s+'px 网格';showToast('网格 '+s+'px');}
+gridbg.addEventListener('click',gridShift);
+gridbg.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();gridShift();}});
+var dotSizes=[22,14,34],di=0,dotbg=document.getElementById('c4');
+function dotShift(){di=(di+1)%3;dotbg.style.backgroundSize=dotSizes[di]+'px '+dotSizes[di]+'px';
+document.getElementById('cc4').textContent=dotSizes[di]+'px 点阵';showToast('点阵 '+dotSizes[di]+'px');}
+dotbg.addEventListener('click',dotShift);
+dotbg.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();dotShift();}});
+var beamCols=[['暖金光束',0],['青蓝光束',140],['粉紫光束',260]],bi=0,beams=document.getElementById('c5');
+function beamShift(){bi=(bi+1)%3;beams.style.filter='hue-rotate('+beamCols[bi][1]+'deg)';
+document.getElementById('cc5').textContent=beamCols[bi][0];showToast(beamCols[bi][0]);}
+beams.addEventListener('click',beamShift);
+beams.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();beamShift();}});
+/* particles */
+var cv=document.getElementById('particles'),ctx=cv.getContext&&cv.getContext('2d'),pOn=true,parts=[];
+function sizeCv(){cv.width=cv.clientWidth||300;cv.height=cv.clientHeight||180;}
+sizeCv();for(var i=0;i<70;i++)parts.push({x:Math.random(),y:Math.random(),r:Math.random()*2+0.6,s:Math.random()*0.0016+0.0004});
+function drawP(){if(!ctx)return;ctx.clearRect(0,0,cv.width,cv.height);ctx.fillStyle='rgba(255,255,255,.85)';
+parts.forEach(function(p){p.y-=p.s;if(p.y<0)p.y=1;
+ctx.beginPath();ctx.arc(p.x*cv.width,p.y*cv.height,p.r,0,7);ctx.fill();});
+if(pOn&&!document.hidden)requestAnimationFrame(drawP);}
+drawP();
+document.addEventListener('visibilitychange',function(){if(pOn&&!document.hidden)drawP();});
+document.getElementById('c3').addEventListener('click',function(){pOn=!pOn;
+document.getElementById('cc3').textContent=pOn?'粒子开':'粒子关';
+showToast(pOn?'星尘粒子开':'星尘粒子关');if(pOn)drawP();else if(ctx)ctx.clearRect(0,0,cv.width,cv.height);});
+/* D components */
+var nav=document.getElementById('d1');
+Array.prototype.forEach.call(nav.children,function(b){b.addEventListener('click',function(){
+Array.prototype.forEach.call(nav.children,function(x){x.classList.remove('on')});b.classList.add('on');
+document.getElementById('cd1').textContent='当前：'+b.textContent;showToast('导航到「'+b.textContent+'」');});});
+Array.prototype.forEach.call(document.querySelectorAll('#d2 button'),function(b){
+b.addEventListener('click',function(){document.getElementById('cd2').textContent='点了「'+b.getAttribute('data-n')+'」';
+showToast('Dock：'+b.getAttribute('data-n'));});});
+Array.prototype.forEach.call(document.querySelectorAll('#d3 > div'),function(d){
+function hit(){document.getElementById('cd3').textContent='点了「'+d.textContent.trim().slice(0,8)+'」';
+showToast('Bento：'+d.textContent.trim().slice(0,8));}
+d.addEventListener('click',hit);
+d.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();hit();}});});
+var loaded=false;
+document.getElementById('d4').addEventListener('click',function(){loaded=!loaded;
+document.getElementById('d4box').innerHTML=loaded?
+'<div><b>晓寒发布 v1.0.1</b><br>水晶玻璃按钮已上线，九大平台一键同步。</div>':
+'<i style="width:55%"></i><i></i><i style="width:80%"></i><i style="width:65%"></i>';
+document.getElementById('cd4').textContent=loaded?'加载完成':'加载中…';
+showToast(loaded?'骨架屏加载完成':'回到骨架屏');});
+document.getElementById('d5').addEventListener('click',function(){
+var el=document.getElementById('d5num'),start=null;
+function step(ts){if(!start)start=ts;var t=Math.min((ts-start)/1400,1);
+el.textContent=Math.round(12800*(1-Math.pow(1-t,3))).toLocaleString('en-US');
+if(t<1)requestAnimationFrame(step);else showToast('数字滚动完成 12,800');}
+requestAnimationFrame(step);});
+/* E motion */
+var e1=document.getElementById('e1'),e1n=0;
+function paraMove(x,y){Array.prototype.forEach.call(e1.querySelectorAll('.para-layer'),function(l){
+var d=+l.getAttribute('data-depth');l.style.transform='translate('+(-x*d)+'px,'+(-y*d)+'px)';});}
+e1.addEventListener('pointermove',function(ev){var r=e1.getBoundingClientRect();
+paraMove((ev.clientX-r.left)/r.width-.5,(ev.clientY-r.top)/r.height-.5);
+document.getElementById('ce1').textContent='视差跟随中';});
+e1.addEventListener('click',function(){e1n++;paraMove(e1n%2?0.5:-0.5,e1n%2?0.3:-0.3);
+document.getElementById('ce1').textContent='视差触发 '+e1n+' 次';showToast('视差漂移');});
+counter('e2','ce2','磁吸点击');
+var e2=document.getElementById('e2');
+e2.addEventListener('pointermove',function(ev){var r=e2.getBoundingClientRect();
+e2.style.transform='translate('+((ev.clientX-r.left)/r.width-.5)*24+'px,'+((ev.clientY-r.top)/r.height-.5)*18+'px)';});
+e2.addEventListener('pointerleave',function(){e2.style.transform='';});
+var e3=document.getElementById('e3');
+e3.addEventListener('pointermove',function(ev){var r=e3.getBoundingClientRect(),
+x=(ev.clientX-r.left)/r.width-.5,y=(ev.clientY-r.top)/r.height-.5;
+e3.style.transform='rotateY('+x*30+'deg) rotateX('+(-y*26)+'deg)';
+document.getElementById('ce3').textContent='倾斜中';});
+e3.addEventListener('pointerleave',function(){e3.style.transform='';});
+e3.addEventListener('click',function(){showToast('3D 倾斜卡');});
+var e4text=document.getElementById('e4text');e4text.innerHTML='';
+'晓寒词典'.split('').forEach(function(ch,i){var s=document.createElement('span');s.textContent=ch;
+s.style.animationDelay=(i*0.11)+'s';e4text.appendChild(s);});
+e4text.classList.add('play');
+var e4n=0;document.getElementById('e4').addEventListener('click',function(){e4n++;
+e4text.classList.remove('play');void e4text.offsetWidth;e4text.classList.add('play');
+document.getElementById('ce4').textContent='播放 '+e4n+' 次';showToast('逐字浮现重播');});
+var e5n=0;document.getElementById('e5').addEventListener('click',function(){e5n++;
+showIsland('灵动岛：答对了 ✓ 连对 '+e5n+' 题');
+document.getElementById('ce5').textContent='弹出 '+e5n+' 次';});
+var e6list=document.getElementById('e6list');
+Array.prototype.forEach.call(e6list.children,function(d,i){d.style.animationDelay=(i*0.12)+'s';});
+e6list.classList.add('play');
+var e6n=0;document.getElementById('e6').addEventListener('click',function(){e6n++;
+e6list.classList.remove('play');void e6list.offsetWidth;e6list.classList.add('play');
+document.getElementById('ce6').textContent='播放 '+e6n+' 次';showToast('交错入场重播');});
+var e7=document.getElementById('e7');
+e7.addEventListener('pointermove',function(ev){var r=e7.getBoundingClientRect();
+e7.style.setProperty('--mx',((ev.clientX-r.left)/r.width*100)+'%');
+e7.style.setProperty('--my',((ev.clientY-r.top)/r.height*100)+'%');
+document.getElementById('ce7').textContent='聚光跟随中';});
+e7.addEventListener('click',function(){showToast('聚光灯卡片');});
+/* F index */
+var SITES=[
+['DialKit','dialkit.dev','动效调参面板 · 免费 MIT'],['Readymag','readymag.com','建站画廊 · 参考排版'],
+['Toolcraft','toolcraft.sh','AI 造工具脚手架 · MIT'],['Ideogram','ideogram.ai','AI 生图文字强 · 付费'],
+['Whirrls','whirrls.com','手绘素材包 · 跳过'],['Profiles Gallery','profiles.gallery','公司主页画廊 · 外宣参考'],
+['Inspicado','inspicado.com','真实 App 流程库 · 免费'],['Premotio','premotio.com','动效视频编辑器'],
+['Vibrant','vibrant.design','网站灵感+构建笔记'],['DotForge','dotforge.vercel.app','抖动动画工具 · 免费'],
+['Sceneries','sceneries.ai','AI 场景图库附提示词'],['Refero','refero.design','真实界面研究库 · 价值最高'],
+['affectUI','affectui.com','React 组件 · 75 个免费 MIT'],['CTA Gallery','cta.gallery','CTA 区块案例 · 免费浏览'],
+['Inspora','inspora.design','设计/Logo 灵感 · 免费'],['Grainient','grainient.supply','渐变颗粒背景 · 下载付费'],
+['Banani','banani.co','AI 文生 UI · 与 Muse 重复'],['Motionin','motionin.design','动效区块 · 全集付费'],
+['Font in Logo','fontinlogo.com','Logo 字体查询 · 免费'],['Supahero','supahero.io','Hero 首屏库 · 模板付费'],
+['Paper Animation','paperanimation.ai','纸片风动画 · 免费带水印'],['Wonderlist','wonderlist.design','Figma 模板 · 付费'],
+['Launch Videos','launchvideos.gallery','发布视频案例 · 免费'],['Scrolltide','scrolltide.co','滚动动效组件 · 付费'],
+['3D Icons','3dicons.co','3D 图标 · 免费可商用'],['Landdding','landdding.com','落地页收集 · 免费'],
+['Iconly','iconly.design','App 图标灵感 · 只参考'],['Tripo3D','tripo3d.ai','AI 生 3D · 免费非商用'],
+['Recent Design','recent.design','高质量案例流 · 免费'],['Dribbble','dribbble.com','设计师作品社区 · 免费浏览'],
+['Behance','behance.net','Adobe 完整案例 · 免费浏览'],['SiteInspire','siteinspire.com','精选网站库 · 免费'],
+['Mobbin','mobbin.com','真实界面流程库 · 免费有限'],['CSS Winner','csswinner.com','网站获奖评选 · 浏览免费'],
+['Scrolltide 组件','scrolltide.co/components','165 动画组件 · 付费解锁'],
+['DesignBookmark','designbookmark.com/motion','动效组件 · 48 个免费'],
+['Liquid Glass','liquidglass.onemorethink.dev/docs','液态玻璃 SDK · MIT 免费'],
+['affectUI 更新','affectui.com','330+ 组件 · 75 免费 MIT']];
+var idx=document.getElementById('siteIndex');
+SITES.forEach(function(s,i){var a=document.createElement('a');
+a.href='https://'+s[1];a.target='_blank';a.rel='noopener';
+a.innerHTML='<b>'+(i+1)+'. '+s[0]+'</b><span>'+s[2]+'</span>';
+idx.appendChild(a);});
+})();
+</script>
+</body></html>
