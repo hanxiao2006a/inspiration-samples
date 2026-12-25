@@ -1088,4 +1088,35 @@ a.innerHTML='<b>'+(i+1)+'. '+s[0]+'</b><span>'+s[2]+'</span>';
 idx.appendChild(a);});
 })();
 </script>
+<section id="themes10" style="max-width:1100px;margin:28px auto;padding:16px">
+<h2 style="text-align:center">🎨 10 套主题方案（2026-12-26 新增）</h2>
+<p style="text-align:center;opacity:.8">点编号预览切换，选好报编号套用到任何 App · 按钮等分对称</p>
+<div id="themePicker" style="display:grid;grid-template-columns:repeat(5,1fr);gap:10px"></div>
+<div id="themePreview" style="border-radius:22px;padding:26px;margin-top:14px;min-height:340px;transition:all .35s"></div>
+<button id="themeCopy" style="width:100%;height:52px;border-radius:14px;border:0;background:#2e6bff;color:#fff;font-size:16px;font-weight:700;cursor:pointer;margin-top:12px">📋 复制当前主题 CSS 变量</button>
+</section>
+<script>
+(function(){var T=[
+["1 水晶玻璃","linear-gradient(135deg,#dbeafe,#e0e7ff 55%,#fce7f3)","rgba(255,255,255,.55)","#172554","#2563eb","#9333ea","系统圆润无衬线","晓寒发布/工具箱/通用工具","浅色玻璃拟态，清透高级"],
+["2 霓虹电竞","radial-gradient(circle at 20% 0,#3b0764,#070510 60%)","rgba(124,58,237,.16)","#eef2ff","#00f0ff","#ff2ea6","粗黑体+等宽数字","词典游戏/PK/年轻化","深底青品红霓虹发光"],
+["3 极光冰蓝","linear-gradient(160deg,#eaf6ff,#dbeafe,#ccfbf1)","rgba(255,255,255,.6)","#0f2a44","#0ea5e9","#34d399","系统无衬线","学习/财务清爽版","天蓝薄荷清透可信"],
+["4 熔火橙红","radial-gradient(circle at 80% 0,#7c2d12,#0d0503 62%)","rgba(255,106,0,.13)","#fff3e8","#ff6a00","#ffc400","粗黑体","对战/活动/短剧海报","橙红金热血记忆点强"],
+["5 樱粉星云","linear-gradient(150deg,#fff0f6,#f3e8ff,#fef3c7)","rgba(255,255,255,.58)","#431a33","#ec4899","#c084fc","圆体","女性向/学习/生活","粉紫蜜金柔和梦幻"],
+["6 深空商务","linear-gradient(160deg,#0f172a,#111827)","rgba(148,163,184,.12)","#f1f5f9","#38bdf8","#818cf8","无衬线+等宽数字","夏种财务专业版/后台","深蓝灰单一蓝强调，专业克制"],
+["7 宣纸国风","linear-gradient(160deg,#faf6ec,#f3ead8)","rgba(255,252,245,.75)","#3f2d1d","#b91c1c","#b45309","宋体标题+黑体正文","古风短剧/国学/古文","宣纸底朱红赭金东方留白"],
+["8 森林护眼","linear-gradient(160deg,#ecfdf5,#dcfce7)","rgba(255,255,255,.62)","#14532d","#16a34a","#0d9488","系统无衬线","阅读/学习/健康","绿意护眼清新自然"],
+["9 黑金奢华","radial-gradient(circle at 50% 0,#292524,#09090b 65%)","rgba(245,197,66,.09)","#fef9c3","#f5c542","#d97706","衬线标题+无衬线正文","会员/高端/发布页","黑底金字记忆点拉满"],
+["10 糖果多巴胺","linear-gradient(135deg,#fef9c3,#fce7f3,#dbeafe,#dcfce7)","rgba(255,255,255,.65)","#312e81","#f43f5e","#06b6d4","圆体粗字","儿童/游戏/社交","高饱和撞色活泼醒目"]];
+var cur=0,pick=document.getElementById('themePicker'),pv=document.getElementById('themePreview');
+T.forEach(function(t,i){var b=document.createElement('button');b.textContent=t[0];b.style.cssText='height:52px;border-radius:14px;border:0;cursor:pointer;font-weight:700;color:#fff;background:'+t[4];b.onclick=function(){show(i)};pick.appendChild(b)});
+function show(i){cur=i;var t=T[i];pv.style.background=t[1];pv.style.color=t[3];
+pv.innerHTML='<div style="color:'+t[4]+';font-weight:700">主题 '+t[0]+'</div><h3 style="font-size:32px;margin:8px 0">大标题示例 Aa 123</h3><p>'+t[8]+'</p>'
++'<div style="display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:18px 0">'
++['主按钮','功能按钮','设置','分享'].map(function(x){return '<button style="height:52px;border-radius:14px;font-weight:700;cursor:pointer;border:1px solid '+t[4]+';background:'+t[2]+';color:'+t[3]+'">'+x+'</button>'}).join('')+'</div>'
++'<div style="background:'+t[2]+';border-radius:16px;padding:16px"><b>配色</b> <span style="display:inline-block;width:40px;height:40px;border-radius:9px;background:'+t[4]+'"></span> <span style="display:inline-block;width:40px;height:40px;border-radius:9px;background:'+t[5]+'"></span>'
++'<p><b>字体：</b>'+t[6]+'<br><b>按钮：</b>等分对称，余数拉长整行<br><b>背景：</b>'+t[1]+'<br><b>适用：</b>'+t[7]+'</p></div>'
++'<code style="display:block;white-space:pre-wrap;background:#0008;color:#b7ffd0;padding:12px;border-radius:10px;margin-top:12px">:root{--surface:'+t[2]+';--text:'+t[3]+';--accent:'+t[4]+';--accent-2:'+t[5]+';}</code>'}
+document.getElementById('themeCopy').onclick=function(){var t=T[cur];if(navigator.clipboard)navigator.clipboard.writeText(':root{--surface:'+t[2]+';--text:'+t[3]+';--accent:'+t[4]+';--accent-2:'+t[5]+';}');alert('已复制 '+t[0])};
+show(0);})();
+</script>
 </body></html>
